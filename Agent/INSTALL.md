@@ -1,7 +1,7 @@
 <!--
 Authorship: Human-AI collaboration
 AI-Assisted-By: OpenAI Codex
-Updated: 2026-10-12
+Updated: 2026-11-28
 -->
 
 # Agent Installation Instructions
@@ -20,7 +20,7 @@ shared conventions to the Agent application's persistent global instructions.
 
 ## Before Installation
 
-1. Identify whether the machine runs macOS, Linux, Windows, or QNAP NAS.
+1. Identify the operating system and read the machine's existing global instructions. If they specify an environment-specific installation workflow, follow that workflow from its maintenance repository or private local documentation.
 2. Read the repository-root `README.md`, `AGENTS.md`, and `Agent/AGENTS.md` before making changes.
 3. Locate an existing checkout and resolve its absolute path. Inspect its Git status and preserve local changes. If no checkout exists, verify that `~/my-config` is unused, then clone the repository:
 
@@ -38,8 +38,9 @@ shared conventions to the Agent application's persistent global instructions.
 
 ## Install my-config
 
-Use the installer for the detected platform. Run only one of the following
-workflows.
+Use the workflow required by the current environment. When no environment-specific
+workflow applies, choose the matching general installer below. Run only one
+installation workflow, then connect the shared Agent conventions.
 
 ### macOS or Linux
 
@@ -64,27 +65,6 @@ checks above, run:
 Set-Location "$HOME\my-config"
 .\install.ps1
 ```
-
-### QNAP NAS
-
-Use the existing checkout. Do not run `install.sh` or `install.ps1`. Preview the
-default Git-only installation, review the output, and then apply it:
-
-```sh
-cd ~/my-config
-sh install-nas.sh --dry-run
-sh install-nas.sh
-```
-
-Add shared Zsh configuration only when requested and when `zsh` is installed:
-
-```sh
-sh install-nas.sh --zsh --dry-run
-sh install-nas.sh --zsh
-```
-
-The NAS installer backs up replaced paths in a private
-`~/.my-config-backup.*` directory. Record the backup path shown in its output.
 
 ## Connect the Shared Agent Conventions
 

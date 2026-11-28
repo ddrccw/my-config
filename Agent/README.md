@@ -1,7 +1,7 @@
 <!--
 Authorship: Human-AI collaboration
 AI-Assisted-By: OpenAI Codex
-Updated: 2026-10-12
+Updated: 2026-11-28
 -->
 
 # Agent Convention Management
@@ -13,11 +13,17 @@ default checkout is `~/my-config`, and the shared convention file is
 
 ## File Responsibilities
 
-- [AGENTS.md](AGENTS.md): conventions shared across machines and projects.
-- [INSTALL.md](INSTALL.md): instructions that can be given directly to an Agent to install my-config and connect the shared conventions.
-- The repository-root `AGENTS.md`: maintenance requirements specific to my-config.
-- Each project's `AGENTS.md`: project procedures, deployment rules, and domain knowledge.
-- Machine-local files outside the repository: machine differences and sensitive values.
+| Content | Maintenance source | Read when |
+| --- | --- | --- |
+| Cross-machine language, metadata, credentials, authorization, and Git rules | [Agent/AGENTS.md](AGENTS.md) | Before every task, through the machine's global entry point |
+| Requirements for maintaining this repository | [my-config/AGENTS.md](../AGENTS.md) | Working on my-config |
+| General installation and connecting the shared conventions | [Agent/INSTALL.md](INSTALL.md) | Installing or reconnecting my-config |
+| Environment rules and deployment workflows | The machine's maintenance repository or private local documentation | Required by the current environment |
+| Project-specific rules and domain knowledge | The target project's instructions and documentation | Working on that project |
+
+Keep each rule at its maintenance source and reference it from other entry
+points. This directory does not store machine-specific authorization, access
+paths, deployment instructions, operational records, or sensitive values.
 
 ## Using the Conventions on Another Machine
 
