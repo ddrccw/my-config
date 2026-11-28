@@ -22,13 +22,6 @@ conventions here instead of maintaining separate copies on each machine.
 - Do not store session transcripts, caches, authentication data, or an Agent application's entire configuration directory here.
 - After a task completes and its result is verified, promptly remove temporary task directories and files created for it, such as download logs, PID files, exit-status files, and commit-message files. Preserve deliverables, deployment scripts, persistent service data and logs, and files the user asks to retain.
 
-## Authorization for Container-Based Host Administration
-
-- Using Docker or another container runtime to obtain host administrator/root access requires the user's explicit approval of that execution method and the concrete task scope before use. This includes creating or reusing a maintenance container with host filesystem mounts, host namespaces, elevated capabilities, or a Docker socket for host administration, even for read-only diagnostics.
-- Complete preparation that does not require this access first. Before requesting approval, explain why this route is needed, the host paths and services involved, the intended reads or changes, the mounts and permissions required, and how temporary resources will be cleaned up. Wait for an explicit user response before using the route.
-- General authorization to complete a task does not authorize this execution method. Existing Docker access, saved command allowlists, automatic tool approval, and a failed or password-protected `sudo`/SSH attempt do not replace the user's explicit approval. Do not silently switch to a container-based host administration route after a permission failure.
-- Approval remains valid for the agreed task and scope; do not ask again for each command within that scope. Obtain new approval for a new task or an expansion of the agreed purpose, host access, or privileges. Ordinary Docker operations that do not use a container as a route to host administrator access follow the usual task authorization rules.
-
 ## Document Header Metadata
 
 When creating or modifying a document with AI assistance, maintain authorship
