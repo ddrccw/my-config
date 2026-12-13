@@ -1,7 +1,7 @@
 <!--
 Authorship: Human-AI collaboration
 AI-Assisted-By: OpenAI Codex
-Updated: 2026-11-28
+Updated: 2026-12-13
 -->
 
 # Shared Cross-Machine Agent Conventions
@@ -21,6 +21,28 @@ conventions here instead of maintaining separate copies on each machine.
 - Prefer `~`, relative paths, or environment variables for cross-machine paths. Verify actual paths and available capabilities before use.
 - Do not store session transcripts, caches, authentication data, or an Agent application's entire configuration directory here.
 - After a task completes and its result is verified, promptly remove temporary task directories and files created for it, such as download logs, PID files, exit-status files, and commit-message files. Preserve deliverables, deployment scripts, persistent service data and logs, and files the user asks to retain.
+
+## Task Backup Review
+
+Use the [local helper](README.md#task-backup-review) next to this file.
+Run `python3 -B <my-config>/Agent/task_backups.py check` once at the start
+of each new task, including a new task in an existing conversation. Use an
+available Python 3 launcher. Do not schedule background checks.
+
+- Treat a task as complete when the requested work and relevant verification
+  are finished. Leave it open while work, checks or required decisions are
+  pending. Never infer completion from silence or a closed chat.
+- If substantive work resumes on a completed task, use `reopen ID` for its
+  previous local records before reviewing due items. A follow-up question
+  or a different task in the same chat leaves those records alone.
+- After verified completion, use `record -- PATH [PATH ...]` once for the
+  exact temporary rollback copies still retained for that task. This starts
+  a fresh 30-day window. Exclude routine backups, pinned copies, live data,
+  credentials, sessions and deliverables.
+- Stay quiet on empty output. Briefly report due items and distinguish
+  unverified paths. Use `reported ID` after delivering the reminder.
+  Age never authorizes deletion. Follow stricter retention and read-only
+  instructions. A failed review must not block unrelated work.
 
 ## Document Header Metadata
 

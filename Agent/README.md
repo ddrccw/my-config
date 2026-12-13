@@ -1,7 +1,7 @@
 <!--
 Authorship: Human-AI collaboration
 AI-Assisted-By: OpenAI Codex
-Updated: 2026-11-28
+Updated: 2026-12-13
 -->
 
 # Agent Convention Management
@@ -16,6 +16,7 @@ default checkout is `~/my-config`, and the shared convention file is
 | Content | Maintenance source | Read when |
 | --- | --- | --- |
 | Cross-machine language, metadata, credentials, authorization, and Git rules | [Agent/AGENTS.md](AGENTS.md) | Before every task, through the machine's global entry point |
+| Local task backup reviews | [task_backups.py](task_backups.py) | [At task start and verified completion](#task-backup-review) |
 | Requirements for maintaining this repository | [my-config/AGENTS.md](../AGENTS.md) | Working on my-config |
 | General installation and connecting the shared conventions | [Agent/INSTALL.md](INSTALL.md) | Installing or reconnecting my-config |
 | Environment rules and deployment workflows | The machine's maintenance repository or private local documentation | Required by the current environment |
@@ -46,6 +47,50 @@ carry out the instructions.
 The directory is not loaded automatically by every Agent application. Connect
 it through the application's supported instruction entry point. Preserve
 existing local instructions and add the reference without replacing them.
+
+## Task Backup Review
+
+The agent runs [task_backups.py](task_backups.py) as part of the
+[task instructions](AGENTS.md#task-backup-review). Idle devices do no work.
+Updating the checkout and reloading the instructions enables the same
+workflow on another device. Each environment keeps its own records.
+
+Use Python 3.8 or newer. From the checkout root, choose the appropriate
+command below. On Windows, `py -3` can replace `python3`.
+
+| When | Command |
+| --- | --- |
+| Start a new task | `python3 -B Agent/task_backups.py check` |
+| Resume work on a previously completed task | `python3 -B Agent/task_backups.py reopen ID` |
+| Finish and verify a task with retained rollback copies | `python3 -B Agent/task_backups.py record -- PATH [PATH ...]` |
+| After notifying the user about a due record | `python3 -B Agent/task_backups.py reported ID` |
+
+The helper uses `$CODEX_HOME/task-backup-reviews` or, when unset,
+`~/.codex/task-backup-reviews`. To choose another private local directory,
+set `AGENT_BACKUP_STATE_DIR` to its absolute path outside any repository.
+Keep these records out of version control and sync. If Python or the records
+are unavailable, report the gap briefly and continue the requested work.
+Skip state changes when writes are disallowed.
+
+Only registered backups are covered. Registration returns an ID and stores
+the completion time, absolute paths and file metadata in `ID.json`. Keep
+secrets out of file names. The check creates nothing. After more than 30
+elapsed days it compares metadata for the registered paths without walking
+directories or reading backup contents. Output contains the ID, age and
+counts. Missing, changed or inaccessible paths are unverified. A metadata
+match cannot establish whether a copy is safe to remove.
+
+Summarize due items without disclosing private paths. After reporting,
+`reported` renames the local record to `ID.reported` to avoid repeating
+that reminder. No command deletes a backup.
+
+For resumed work, identify the relevant record by its previous ID or exact
+backup paths in the private records. A conversation can contain several
+tasks. Leave uncertain matches untouched. The `reopen` command moves a
+pending or reported record to `ID.reopened`, ending the previous countdown.
+Once the work is verified again, register the copies still retained under
+a new ID. For example, resuming on day 25 and finishing on day 40 starts
+the new 30-day window on day 40. The helper never reads chat history.
 
 ## Synchronization Workflow
 
